@@ -1,0 +1,3 @@
+bucket_name = "replace-with-your-unique-mitti-media-name"
+aws_region  = "ap-south-1"
+environment = "dev"
