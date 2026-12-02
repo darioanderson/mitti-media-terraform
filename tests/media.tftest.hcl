@@ -79,6 +79,17 @@ run "reject_invalid_bucket_name" {
   expect_failures = [var.bucket_name]
 }
 
+run "accept_max_length_bucket_name" {
+  command = plan
+  variables {
+    bucket_name = join("", [for i in range(63) : "a"])
+  }
+  assert {
+    condition     = length(aws_cloudfront_origin_access_control.media.name) <= 64
+    error_message = "OAC names must fit AWS limits even when the bucket name is long."
+  }
+}
+
 run "reject_reserved_bucket_name" {
   command = plan
   variables {

@@ -7,9 +7,9 @@ Checked on December 2, 2026 using Terraform 1.14.0 on Windows and the HashiCorp 
 | `terraform fmt -check -recursive` | Passed |
 | `terraform init -backend=false -input=false` | Passed; signed provider installed |
 | `terraform validate` | Passed |
-| `terraform test` | 4 passed, 0 failed |
+| `terraform test` | 5 passed, 0 failed |
 
-Test runs: `secure_media_storage`, `reject_invalid_bucket_name`, `reject_reserved_bucket_name`, and `reject_invalid_environment`.
+Test runs: `secure_media_storage`, `reject_invalid_bucket_name`, `accept_max_length_bucket_name`, `reject_reserved_bucket_name`, and `reject_invalid_environment`.
 
 All test runs used the mocked AWS provider. No real AWS credentials, real plan, cloud deployment, live traffic, or backend integration were tested. The local Terraform executable archive was checked against HashiCorp's published SHA-256 checksum before execution.
 

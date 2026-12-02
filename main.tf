@@ -35,7 +35,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "media" {
 }
 
 resource "aws_cloudfront_origin_access_control" "media" {
-  name                              = "${var.bucket_name}-oac"
+  name                              = "${substr(var.bucket_name, 0, 59)}-oac"
   origin_access_control_origin_type = "s3"
   signing_behavior                  = "always"
   signing_protocol                  = "sigv4"
